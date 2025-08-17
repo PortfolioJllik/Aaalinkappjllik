@@ -1,0 +1,449 @@
+/* --- Variables de Design --- */
+:root {
+    --primary-bg: #1a1a2e;
+    --secondary-bg: #16213e;
+    --tertiary-bg: #0f3460;
+    --primary-text: #e94560;
+    --secondary-text: #dcdcdc;
+    --hover-color: #e94560;
+    --border-color: #1f4068;
+    --modal-bg: rgba(0, 0, 0, 0.7);
+    --font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+/* --- Styles Globaux --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--primary-bg);
+    color: var(--secondary-text);
+    overflow-x: hidden;
+}
+
+/* --- Conteneur Principal de l'Application --- */
+.app-container {
+    display: flex;
+    height: 100vh;
+    transition: all 0.3s ease;
+}
+
+/* --- Barre Latérale (Desktop) --- */
+.sidebar {
+    width: 250px;
+    background-color: var(--secondary-bg);
+    padding: 20px;
+    border-right: 1px solid var(--border-color);
+    display: none; /* Cachée par défaut, visible sur grand écran */
+}
+
+.sidebar h2 {
+    color: var(--primary-text);
+    margin-bottom: 20px;
+}
+
+/* --- Contenu Principal --- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 70px; /* Espace pour la nav du bas sur mobile */
+}
+
+/* --- En-tête --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--secondary-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-container {
+    position: relative;
+    flex-grow: 1;
+    max-width: 600px;
+}
+
+.search-container .fa-search {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #aaa;
+}
+
+#search-input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: 20px;
+    border: none;
+    background-color: var(--primary-bg);
+    color: var(--secondary-text);
+    font-size: 1rem;
+}
+
+.action-btn {
+    background-color: var(--tertiary-bg);
+    color: var(--secondary-text);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.action-btn:hover {
+    background-color: var(--hover-color);
+    color: white;
+}
+
+/* --- Grille d'éléments --- */
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* --- Barre de Navigation Inférieure (Mobile) --- */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--secondary-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--secondary-text);
+    text-decoration: none;
+    font-size: 0.75rem;
+    padding: 5px;
+}
+
+.nav-item i {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: var(--primary-text);
+}
+
+/* --- Fenêtre Modale --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--modal-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: var(--secondary-bg);
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    position: relative;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: var(--secondary-text);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--primary-text);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-bg);
+    color: var(--secondary-text);
+}
+
+.icon-preview-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#icon-preview {
+    width: 32px;
+    height: 32px;
+    border-radius: 5px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-text);
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+/* --- Responsive Design --- */
+@media (min-width: 768px) {
+    .app-container {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        display: block; /* Affiche la sidebar sur les grands écrans */
+    }
+
+    .main-content {
+        padding-bottom: 0; /* Pas besoin d'espace en bas sur PC */
+    }
+
+    .bottom-nav {
+        display: none; /* Cache la nav du bas sur PC */
+    }
+
+    .items-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+
+/* Styles pour les éléments qui seront ajoutés dynamiquement */
+.item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+    background-color: var(--secondary-bg);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    background-color: var(--tertiary-bg);
+}
+
+.item-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+
+.item-name {
+    font-size: 0.9rem;
+    word-break: break-word;
+}
+
+.folder-icon-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+}
+
+.folder-icon-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Navigation latérale des catégories --- */
+#category-nav ul {
+    list-style: none;
+    padding-left: 15px;
+}
+
+#category-nav ul li {
+    padding: 8px 0;
+    cursor: pointer;
+    color: var(--secondary-text);
+    transition: color 0.2s;
+    border-left: 2px solid transparent;
+    padding-left: 10px;
+}
+
+#category-nav ul li:hover {
+    color: var(--hover-color);
+}
+
+#category-nav ul li.active {
+    color: var(--primary-text);
+    font-weight: bold;
+    border-left: 2px solid var(--primary-text);
+}
+
+.item.category .item-icon {
+    font-size: 60px;
+    color: #7ab5f0;
+}
+
+/* --- Menu Contextuel --- */
+.context-menu {
+    position: absolute;
+    z-index: 3000;
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    padding: 8px 0;
+    min-width: 180px;
+}
+
+.context-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.context-menu ul li {
+    padding: 10px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.context-menu ul li:hover {
+    background-color: var(--tertiary-bg);
+    color: var(--primary-text);
+}
+
+.context-menu ul li i {
+    width: 15px;
+    text-align: center;
+}
+
+/* --- Styles pour le compteur d'éléments --- */
+.item-icon-wrapper {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.item-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--primary-text);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border: 2px solid var(--secondary-bg);
+}
+
+/* --- Filtre A-Z --- */
+.filters {
+    padding: 0 20px 10px 20px;
+}
+
+.az-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+}
+
+.az-filter button {
+    background-color: var(--tertiary-bg);
+    color: var(--secondary-text);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.az-filter button:hover {
+    background-color: var(--hover-color);
+    color: white;
+}
+
+.az-filter button.active {
+    background-color: var(--primary-text);
+    color: white;
+    border-color: var(--primary-text);
+}
+
+/* --- Grille d'aperçu pour les catégories --- */
+.category-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 2px;
+}
+
+.category-icon-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
